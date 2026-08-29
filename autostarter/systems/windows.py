@@ -8,6 +8,13 @@ A startup script is a script that runs automatically when the system boots up. T
 functions for adding and removing startup scripts.
 """
 
+def check(identifier: str, system_wide: bool = False) -> bool:
+    """
+    Check if the startup script is enabled.
+    """
+    start_file = f'{_startup_folder(system_wide)}\\{identifier}.bat'
+    return os.path.exists(start_file)
+
 def add(identifier: str, script_location: str, interpreter: str = r'cmd \c',
     system_wide: bool = False, arguments: str = '') -> None:
     """
