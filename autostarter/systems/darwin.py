@@ -9,6 +9,13 @@ A launch agent is a background process that runs on macOS. This module provides
 functions for adding and removing launch agents.
 """
 
+def check(identifier: str, system_wide: bool = False) -> bool:
+    """
+    Check if the startup script is enabled.
+    """
+    start_file = f'{_startup_folder(system_wide)}/{identifier}.plist'
+    return os.path.exists(start_file)
+
 def add(identifier: str, script_location: str, interpreter: str = 'sh',
     system_wide: bool = False, arguments: str = '') -> None:
     """

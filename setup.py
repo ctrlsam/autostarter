@@ -5,7 +5,7 @@ with open("README.md", "r") as fh:
 
 setuptools.setup(
     name="autostarter",
-    version="0.0.1",
+    version="0.0.2",
     author="Sam Redmond",
     author_email="samredmondtech@gmail.com",
     description="A module for adding and removing startup scripts on Windows, Mac, and Linux systems",

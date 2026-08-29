@@ -10,6 +10,22 @@ def _get_os_module():
     """
     return importlib.import_module('autostarter.systems.' + platform.system().lower())
 
+def check(identifier, **kwargs):
+    """
+    Check if the startup script is enabled.
+
+    Parameters:
+    - identifier (str): The identifier of the startup script to check.
+    - system_wide (bool, optional): If true, will check for a system wide (all user) startup script.
+
+    Returns: True if the startup script exists and is enabled, False otherwise.
+    """
+    try:
+        os_module = _get_os_module()
+        return os_module.check(identifier, **kwargs)
+    except AttributeError as err:
+        raise OSError('Operating system is not supported.') from err
+
 def add(script_location, **kwargs):
     """
     Adds a startup script with the specified parameters.
